@@ -118,3 +118,92 @@ These are critical constraints to plan around when running experiments on the **
   This makes the manual download feature **unreliable for anything beyond small-scale tests**. It should only be used when the total number of stored messages does not exceed 11. For larger datasets, retrieval should be done via the **API key** instead, within the 12-hour storage period or you can use the MQTT for real-time retrieval while doing the measurement.
 
 ---
+# LoRaWAN USB Adapter Setup
+
+Before running the measurement script, make sure that both the LoRaWAN USB adapter and the GPS USB receiver are properly connected to the computer.
+
+## 1. Install the USB Driver
+
+The LoRaWAN USB adapter uses the **Silicon Labs CP210x USB-to-UART Bridge** driver. If it is not already installed, install the appropriate CP210x driver from Silicon Labs.
+
+## 2. Connect the Devices
+
+Connect both:
+
+* LoRaWAN USB adapter
+* GPS USB receiver
+
+to available USB ports on the computer.
+
+## 3. Identify the COM Ports
+
+Open **Device Manager** in Windows and expand **Ports (COM & LPT)**.
+
+You should see entries similar to:
+
+* Silicon Labs CP210x USB to UART Bridge (COM3) → LoRaWAN USB adapter
+* USB Serial Device (COM5) → GPS receiver
+
+> **Note:** The COM port numbers may differ depending on your computer.
+
+## 4. Configure the Measurement Script
+
+Open the measurement Python script and update the serial port configuration with the COM ports identified in Device Manager.
+
+Example:
+
+```python
+LORA_PORT = "COM3"
+GPS_PORT = "COM5"
+```
+
+After updating the ports, save the script before starting the measurements.
+# Conducting Measurements
+
+Once the hardware has been configured, measurements can be performed using the provided Python script.
+
+## Procedure
+
+1. Connect the LoRaWAN USB adapter and GPS receiver.
+2. Verify that the correct COM ports are configured in the measurement script.
+3. Run the Python measurement script.
+4. Wait until the LoRaWAN device successfully joins the network (TTN).
+5. Confirm that the LoRaWAN and GPS devices are detected successfully. The console should display messages similar to:
+
+```
+LoRa opened on COM3.
+GPS opened on COM5.
+Waiting for TTN join...
+```
+
+6. Start moving along the planned measurement route.
+
+7. During the measurement, the script will automatically:
+
+   * Obtain the current GPS position.
+   * Perform periodic Wi-Fi scans.
+   * Construct a payload containing the packet number and GPS coordinates.
+   * Transmit a LoRaWAN uplink packet at the configured interval (e.g., every 60 seconds).
+
+8. Monitor the terminal output to ensure packets are transmitted successfully. Successful transmissions are indicated by messages such as:
+
+```
+[Payload] pkt=1, lat=52.140963, lon=11.672681
+[LoRa] Sending: AT+SENDB=...
+OK
+txDone
+```
+
+9. Continue the measurement until the desired route has been completed.
+
+## Expected Output
+
+During a successful measurement, the terminal should display:
+
+* GPS coordinates acquired for each transmission.
+* Periodic Wi-Fi scan results.
+* Payload information.
+* LoRaWAN transmission status.
+* `txDone` after each successful packet transmission.
+
+The Wi-Fi scan results are stored in `wifi_scan_log.csv`, while the terminal output can be used to verify that packets are transmitted successfully throughout the measurement campaign.
