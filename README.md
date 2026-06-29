@@ -124,7 +124,7 @@ Before running the measurement script, make sure that both the LoRaWAN USB adapt
 
 ## 1. Install the USB Driver
 
-The LoRaWAN USB adapter uses the **Silicon Labs CP210x USB-to-UART Bridge** driver. If it is not already installed, install the appropriate CP210x driver from Silicon Labs.
+The LoRaWAN USB adapter in our case study (Dragino LA66 USB Adapter V2) uses the **Silicon Labs CP210x USB-to-UART Bridge** driver. If it is not already installed, install the appropriate CP210x driver from Silicon Labs.
 
 ## 2. Connect the Devices
 
